@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Lab Revision Cheat Sheet</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .content {
+            width: 75%;
+            padding: 30px 40px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .sidebar {
+            width: 25%;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            overflow-y: auto;
+            position: fixed;
+            right: 0;
+            height: 100vh;
+            box-sizing: border-box;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+        }
+        .sidebar h2 {
+            color: #38bdf8;
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 5px;
+        }
+        .sidebar h2:first-child { margin-top: 0; }
+        .sidebar a {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            transition: color 0.2s;
+        }
+        .sidebar a:hover {
+            color: #38bdf8;
+            text-decoration: underline;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            font-size: 22px;
+        }
+        .file-label {
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            color: #475569;
+            font-size: 15px;
+        }
+        .code-container {
+            position: relative;
+            margin-top: 10px;
+        }
+        pre {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14.5px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 6px 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background-color: #0ea5e9; color: white;}
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <!-- ================= SIMPLE ================= -->
+        <div id="simple-q1" class="card">
+            <h3>Simple - Q1: File Copy (System Calls)</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+
+int main(int argc, char *argv[])
+{
+    int f1, f2, n;
+    char buffer[100];
+
+    f1 = open(argv[1], O_RDONLY);
+    f2 = open(argv[2], O_WRONLY | O_CREAT | O_TRUNC, 0644);
+
+    while ((n = read(f1, buffer, 100)) &gt; 0) {
+        write(f2, buffer, n);
+    }
+
+    printf("file copied succesfully");
+
+    close(f1);
+    close(f2);
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="simple-q2" class="card">
+            <h3>Simple - Q2: FCFS CPU Scheduling</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int pid[10];
+    int bt[10];
+    int wt[10];
+    int n, tat;
+
+    int ttat = 0, twt = 0;
+    float atat = 0.0, awt = 0.0;
+
+    printf("enter the no.of processes");
+    scanf("%d", &n);
+
+    printf("emter the process\n");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &pid[i]);
+    }
+
+    printf("enter the burst time\n");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &bt[i]);
+    }
+
+    wt[0] = 0;
+
+    for (int i = 1; i &lt; n; i++) {
+        wt[i] = wt[i - 1] + bt[i - 1];
+    }
+
+    printf("\npid\tbt\twt\ttat\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        tat = wt[i] + bt[i];
+
+        printf("%d\t%d\t%d\t%d\n", pid[i], bt[i], wt[i], tat);
+
+        ttat = ttat + tat;
+        twt = twt + wt[i];
+    }
+
+    atat = ttat / n;
+    awt = twt / n;
+
+    printf("\n the average tat is %f ,and average wt is %f ", atat, awt);
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="simple-q3" class="card">
+            <h3>Simple - Q3: Producer-Consumer Problem (Semaphores & Shared Memory)</h3>
+            
+            <div class="file-label">producer.c</div>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/ipc.h&gt;
+#include &lt;sys/shm.h&gt;
+#include &lt;sys/sem.h&gt;
+#include &lt;unistd.h&gt;
+
+#define BUFFER_SIZE 5
+
+// Shared memory structure
+typedef struct {
+    int buffer[BUFFER_SIZE];
+    int in;
+    int out;
+} shared_data;
+
+// Semaphore wait
+void sem_wait(int semid, int semnum) {
+    struct sembuf op = {semnum, -1, 0};
+    semop(semid, &op, 1);
+}
+
+// Semaphore signal
+void sem_signal(int semid, int semnum) {
+    struct sembuf op = {semnum, 1, 0};
+    semop(semid, &op, 1);
+}
+
+int main() {
+    key_t key = ftok("shmfile", 65);
+
+    int shmid = shmget(key, sizeof(shared_data), 0666 | IPC_CREAT);
+    shared_data *data = (shared_data *)shmat(shmid, NULL, 0);
+
+    int semid = semget(key, 3, 0666 | IPC_CREAT);
+
+    // Initialize semaphores
+    semctl(semid, 0, SETVAL, 1);             // mutex
+    semctl(semid, 1, SETVAL, BUFFER_SIZE);   // empty
+    semctl(semid, 2, SETVAL, 0);             // full
+
+    data-&gt;in = 0;
+    data-&gt;out = 0;
+
+    for (int i = 1; i &lt;= 10; i++) {
+        sem_wait(semid, 1);   // wait(empty)
+        sem_wait(semid, 0);   // wait(mutex)
+
+        data-&gt;buffer[data-&gt;in] = i;
+        printf("Producer produced %d at %d\n", i, data-&gt;in);
+
+        data-&gt;in = (data-&gt;in + 1) % BUFFER_SIZE;
+
+        sem_signal(semid, 0); // signal(mutex)
+        sem_signal(semid, 2); // signal(full)
+
+        sleep(1);
+    }
+
+    shmdt(data);
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="file-label">consumer.c</div>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sys/ipc.h&gt;
+#include &lt;sys/shm.h&gt;
+#include &lt;sys/sem.h&gt;
+#include &lt;unistd.h&gt;
+
+#define BUFFER_SIZE 5
+
+typedef struct {
+    int buffer[BUFFER_SIZE];
+    int in;
+    int out;
+} shared_data;
+
+// Semaphore wait
+void sem_wait(int semid, int semnum) {
+    struct sembuf op = {semnum, -1, 0};
+    semop(semid, &op, 1);
+}
+
+// Semaphore signal
+void sem_signal(int semid, int semnum) {
+    struct sembuf op = {semnum, 1, 0};
+    semop(semid, &op, 1);
+}
+
+int main() {
+    key_t key = ftok("shmfile", 65);
+
+    int shmid = shmget(key, sizeof(shared_data), 0666);
+    shared_data *data = (shared_data *)shmat(shmid, NULL, 0);
+
+    int semid = semget(key, 3, 0666);
+
+    for (int i = 1; i &lt;= 10; i++) {
+        sem_wait(semid, 2);   // wait(full)
+        sem_wait(semid, 0);   // wait(mutex)
+
+        int item = data-&gt;buffer[data-&gt;out];
+        printf("Consumer consumed %d from %d\n", item, data-&gt;out);
+
+        data-&gt;out = (data-&gt;out + 1) % BUFFER_SIZE;
+
+        sem_signal(semid, 0); // signal(mutex)
+        sem_signal(semid, 1); // signal(empty)
+
+        sleep(2);
+    }
+
+    // Cleanup
+    shmdt(data);
+    shmctl(shmid, IPC_RMID, NULL);
+    semctl(semid, 0, IPC_RMID);
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="simple-q4" class="card">
+            <h3>Simple - Q4: Pipes IPC</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;string.h&gt;
+#include &lt;sys/types.h&gt;
+
+int main()
+{
+    pid_t pid;
+    int fd[2];
+    char msg[] = "hello world";
+    char buffer[50];
+
+    pipe(fd);
+
+    pid = fork();
+
+    if (pid &gt; 0) {
+        close(fd[0]);
+        write(fd[1], msg, strlen(msg) + 1);
+        printf("parent sent %s:", msg);
+    }
+    else {
+        close(fd[1]);
+        read(fd[0], buffer, sizeof(buffer));
+        printf("child received %s:", buffer);
+    }
+
+    return 0;
+}</code></pre>
+        </div>
+        </div>
+
+        <div id="simple-q5" class="card">
+            <h3>Simple - Q5: Paging & Segmentation</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+void paging() {
+    int n, psize, i, la;
+    int pagetable[10];
+    int pageno, offset, pa, frameno;
+
+    printf("\n--- PAGING ---\n");
+
+    printf("Enter number of pages: ");
+    scanf("%d", &n);
+
+    printf("Enter page size: ");
+    scanf("%d", &psize);
+
+    printf("Enter logical address: ");
+    scanf("%d", &la);
+
+    printf("Enter frame number for each page:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("Page %d -&gt; Frame: ", i);
+        scanf("%d", &pagetable[i]);
+    }
+
+    pageno = la / psize;
+    offset = la % psize;
+
+    if (pageno &gt;= n) {
+        printf("Invalid page number\n");
+        return;
+    }
+
+    frameno = pagetable[pageno];
+    pa = frameno * psize + offset;
+
+    printf("Physical Address = %d\n", pa);
+}
+
+void segmentation() {
+    int i, segnum, n, offset, pa;
+    int base[10], limit[10];
+
+    printf("\n--- SEGMENTATION ---\n");
+
+    printf("Enter number of segments: ");
+    scanf("%d", &n);
+
+    printf("Enter base and limit for each segment:\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("Segment %d base: ", i);
+        scanf("%d", &base[i]);
+
+        printf("Segment %d limit: ", i);
+        scanf("%d", &limit[i]);
+    }
+
+    printf("Enter segment number: ");
+    scanf("%d", &segnum);
+
+    printf("Enter offset: ");
+    scanf("%d", &offset);
+
+    if (segnum &gt;= n || offset &gt;= limit[segnum]) {
+        printf("Segmentation Fault (Invalid segment/offset)\n");
+        return;
+    }
+
+    pa = base[segnum] + offset;
+
+    printf("Physical Address = %d\n", pa);
+}
+
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n===== MEMORY MANAGEMENT =====\n");
+        printf("1. Paging\n");
+        printf("2. Segmentation\n");
+        printf("3. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                paging();
+                break;
+            case 2:
+                segmentation();
+                break;
+            case 3:
+                return 0;
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="simple-q6" class="card">
+            <h3>Simple - Q6: First Fit Contiguous Memory Allocation</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+#define N 10
+#define M 10
+
+void firstfit(int processes[], int m, int blocks[], int n)
+{
+    int alloc[N];
+    int used[M];
+
+    for (int i = 0; i &lt; N; i++)
+        alloc[i] = -1;
+
+    for (int j = 0; j &lt; M; j++)
+        used[j] = 0;
+
+    for (int i = 0; i &lt; N; i++) {
+        for (int j = 0; j &lt; M; j++) {
+            if (used[j] == 0 && blocks[j] &gt;= processes[i]) {
+                alloc[i] = j;
+                used[j] = 1;
+                break;
+            }
+        }
+    }
+
+    printf("the firstfit allocation is ");
+
+    for (int i = 0; i &lt; N; i++) {
+        if (alloc[i] != -1)
+            printf("p%d -&gt;b%d\n", i + 1, alloc[i] + 1);
+        else
+            printf("p%d is not allocated", i + 1);
+    }
+}
+
+int main()
+{
+    int processes[N], blocks[M];
+    int n, m;
+
+    printf("enter no.of  process");
+    scanf("%d", &n);
+
+    printf("enter no.of blocks");
+    scanf("%d", &m);
+
+    printf("enter the processes\n");
+    for (int i = 0; i &lt; n; i++) {
+        printf("process %d", i);
+        scanf("%d", &processes[i]);
+    }
+
+    for (int i = 0; i &lt; m; i++) {
+        printf("blocks %d", i);
+        scanf("%d", &blocks[i]);
+    }
+
+    firstfit(processes, m, blocks, n);
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="simple-q7" class="card">
+            <h3>Simple - Q7: FCFS Page Replacement</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int frame[10], pages[50];
+    int n, f, pagefault = 0;
+
+    printf("enter no of frame size");
+    scanf("%d", &f);
+
+    printf("enter no of refderence size");
+    scanf("%d", &n);
+
+    printf("enter reference sting ");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &pages[i]);
+    }
+
+    for (int i = 0; i &lt; f; i++) {
+        frame[i] = -1;
+    }
+
+    int index = 0;
+
+    printf("pages\t\t\t framearray \t\t\t pagefault\n");
+
+    for (int i = 0; i &lt; n; i++) {
+
+        int found = 0;
+
+        printf("%d\t\t\t", pages[i]);
+
+        for (int j = 0; j &lt; f; j++) {
+            if (pages[i] == frame[j]) {
+                found = 1;
+            }
+        }
+
+        if (found == 0) {
+            pagefault++;
+
+            frame[index] = pages[i];
+            index = (index + 1) % f;
+        }
+
+        for (int j = 0; j &lt; f; j++) {
+            printf("%d,", frame[j]);
+        }
+
+        if (found == 0) {
+            printf("\t\t\tyes\n");
+        }
+        else {
+            printf("\t\t\tno\n");
+        }
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="simple-q8" class="card">
+            <h3>Simple - Q8: Shell Script (File/Dir & Lines)</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>for file in "$@"
+do
+    if [ -f "$file" ]
+    then
+        echo "no.of lines in $file: $(wc -l &lt; "$file")"
+
+    elif [ -d "$file" ]
+    then
+        echo "the $file is a directory"
+
+    else
+        echo "invalid"
+    fi
+done</code></pre>
+            </div>
+        </div>
+
+        <div id="simple-q9" class="card">
+            <h3>Simple - Q9: File Allocation (Seq, Indexed, Linked)</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+void sequential() {
+    int start, len;
+
+    printf("enter the starting block ");
+    scanf("%d", &start);
+
+    printf("length of the file");
+    scanf("%d", &len);
+
+    printf("the allocated blocks are:\n");
+
+    for (int i = 0; i &lt; len; i++) {
+        printf("B%d", start + i);
+    }
+}
+
+void linked() {
+    int n;
+    int blocks[10];
+
+    printf("enter no.of blocks");
+    scanf("%d", &n);
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("enter the block %d", i);
+        scanf("%d", &blocks[i]);
+    }
+
+    printf("the allocated blocks are..\n");
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        printf("B%d-&gt;", blocks[i]);
+    }
+
+    printf("B%d-&gt;NULL", blocks[n - 1]);
+}
+
+void indexed() {
+    int n;
+    int indexed[10];
+
+    printf("enter no.of blocks");
+    scanf("%d", &n);
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("ente rthe block %d", i);
+        scanf("%d", &indexed[i]);
+    }
+
+    printf("the allocateed blocks are");
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("B%d", indexed[i]);
+    }
+}
+
+int main() {
+    int opt;
+
+    while (1) {
+        printf("enter the choice");
+        scanf("%d", &opt);
+
+        switch (opt) {
+            case 1: sequential(); break;
+            case 2: linked(); break;
+            case 3: indexed(); break;
+            case 4: return 0;
+        }
+    }
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="simple-q10" class="card">
+            <h3>Simple - Q10: SCAN Disk Scheduling</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main()
+{
+    int req[50], ind, headmovement = 0;
+    int head;
+
+    printf("enter head position");
+    scanf("%d", &head);
+
+    int size;
+    printf("enter size of diskl ");
+    scanf("%d", &size);
+
+    int n;
+    printf("enter the size of request ");
+    scanf("%d", &n);
+
+    printf("enter requests");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &req[i]);
+    }
+
+    req[n++] = head;
+    req[n++] = size;
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i + 1; j &lt; n; j++) {
+            if (req[j] &lt; req[i]) {
+                int temp1 = req[i];
+                req[i] = req[j];
+                req[j] = temp1;
+            }
+        }
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        if (req[i] == head) {
+            ind = i;
+            break;
+        }
+    }
+
+    int c = 0;
+    int serve[50];
+
+    for (int i = ind; i &lt; n; i++) {
+        serve[c++] = req[i];
+    }
+
+    for (int i = ind - 1; i &gt;= 0; i--) {
+        serve[c++] = req[i];
+    }
+
+    printf("headpos\theadmovement\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d\t", serve[i]);
+
+        headmovement += abs(head - serve[i]);
+        head = serve[i];
+
+        printf("%d\n", headmovement);
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- ================= COMPLEX ================= -->
+        <div id="complex-q1" class="card">
+            <h3>Complex - Q1: Round Robin CPU Scheduling</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n;
+
+    printf("enter the no.of processes");
+    scanf("%d", &n);
+
+    int pid[n], bt[n], at[n], rt[n], ct[n], tat[n], wt[n];
+
+    printf("enter the processes and bt and at of all proceses");
+
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &pid[i]);
+        scanf("%d", &bt[i]);
+        scanf("%d", &at[i]);
+        rt[i] = bt[i];
+    }
+
+    int tq;
+
+    printf("enter the time quantum");
+    scanf("%d", &tq);
+
+    int time = 0, completed = 0;
+
+    while (completed &lt; n) {
+
+        int process_executed = 0;
+
+        for (int i = 0; i &lt; n; i++) {
+
+            if (at[i] &lt;= time && rt[i] &gt; 0) {
+
+                process_executed = 1;
+
+                if (rt[i] &gt; tq) {
+                    time = time + tq;
+                    rt[i] = rt[i] - tq;
+                }
+                else {
+                    time = time + rt[i];
+                    ct[i] = time;
+
+                    tat[i] = ct[i] - at[i];
+                    wt[i] = tat[i] - bt[i];
+
+                    rt[i] = 0;
+                    completed++;
+                }
+            }
+        }
+
+        if (process_executed == 0) {
+            time++;
+        }
+    }
+
+    int ttat = 0, twt = 0;
+
+    printf("\npid\tbt\tat\tct\ttat\twt\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("\n%d\t%d\t%d\t%d\t%d\t%d\n",
+               pid[i], bt[i], at[i], ct[i], tat[i], wt[i]);
+
+        ttat += tat[i];
+        twt += wt[i];
+    }
+
+    float atat = ttat / n;
+    float awt = twt / n;
+
+    printf("\n the average tat is %f and average wt is %f", atat, awt);
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q2" class="card">
+            <h3>Complex - Q2: Banker's Deadlock Avoidance</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, m;
+    int seq[50], finish[50];
+    int ind = 0;
+
+    printf("enter n and m ");
+    scanf("%d %d", &n, &m);
+
+    int max[n][m], need[n][m], allocated[n][m];
+    int avail[m];
+
+    printf("enter max matrix");
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            scanf("%d", &max[i][j]);
+        }
+    }
+
+    printf("enter allocated matrix");
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            scanf("%d", &allocated[i][j]);
+        }
+    }
+
+    printf("enter avalable matrix");
+
+    for (int i = 0; i &lt; m; i++) {
+        scanf("%d", &avail[i]);
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            need[i][j] = max[i][j] - allocated[i][j];
+        }
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        finish[i] = 0;
+    }
+
+    int count = 0;
+
+    while (count &lt; n) {
+
+        int found = 0;
+
+        for (int i = 0; i &lt; n; i++) {
+
+            int j;
+
+            if (finish[i] != 1) {
+
+                for (j = 0; j &lt; m; j++) {
+                    if (need[i][j] &gt; avail[j]) {
+                        break;
+                    }
+                }
+
+                if (j == m) {
+                    found = 1;
+
+                    for (int j = 0; j &lt; m; j++) {
+                        avail[j] += allocated[i][j];
+                    }
+
+                    finish[i] = 1;
+                    seq[ind++] = i;
+                    count++;
+                }
+            }
+        }
+
+        if (found == 0) {
+            printf("system not safe state");
+            return 0;
+        }
+    }
+
+    printf("system safe seq");
+
+    for (int i = 0; i &lt; ind; i++) {
+        printf("%d-&gt;", seq[i]);
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q3" class="card">
+            <h3>Complex - Q3: Banker's Algorithm with Resource Request</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, m, r;
+    int seq[50], finish[50];
+    int ind = 0;
+
+    printf("enter n and m ");
+    scanf("%d %d", &n, &m);
+
+    int max[n][m], need[n][m], allocated[n][m];
+    int avail[m];
+
+    printf("enter max matrix");
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            scanf("%d", &max[i][j]);
+        }
+    }
+
+    printf("enter allocated matrix");
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            scanf("%d", &allocated[i][j]);
+        }
+    }
+
+    printf("enter avalable matrix");
+
+    for (int i = 0; i &lt; m; i++) {
+        scanf("%d", &avail[i]);
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) {
+            need[i][j] = max[i][j] - allocated[i][j];
+        }
+    }
+
+    printf("enter the process number of resourse");
+    scanf("%d", &r);
+
+    int resource[m];
+
+    printf("enter resources");
+
+    for (int i = 0; i &lt; m; i++) {
+        scanf("%d", &resource[i]);
+    }
+
+    for (int i = 0; i &lt; m; i++) {
+        if (resource[i] &gt; need[r][i]) {
+            printf("cannot allocate ");
+            return 0;
+        }
+    }
+
+    for (int i = 0; i &lt; m; i++) {
+        if (resource[i] &gt; avail[i]) {
+            printf("cannot allocate ");
+            return 0;
+        }
+    }
+
+    for (int i = 0; i &lt; m; i++) {
+        need[r][i] -= resource[i];
+        avail[i] -= resource[i];
+        allocated[r][i] += resource[i];
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        finish[i] = 0;
+    }
+
+    int count = 0;
+
+    while (count &lt; n) {
+
+        int found = 0;
+
+        for (int i = 0; i &lt; n; i++) {
+
+            int j;
+
+            if (finish[i] != 1) {
+
+                for (j = 0; j &lt; m; j++) {
+                    if (need[i][j] &gt; avail[j]) {
+                        break;
+                    }
+                }
+
+                if (j == m) {
+                    found = 1;
+
+                    for (int j = 0; j &lt; m; j++) {
+                        avail[j] += allocated[i][j];
+                    }
+
+                    finish[i] = 1;
+                    seq[ind++] = i;
+                    count++;
+                }
+            }
+        }
+
+        if (found == 0) {
+            printf("system not safe state , cannot allocate resource");
+            return 0;
+        }
+    }
+
+    printf("system safe seq");
+
+    for (int i = 0; i &lt; ind; i++) {
+        printf("%d-&gt;", seq[i]);
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q4" class="card">
+            <h3>Complex - Q4: Message Queue IPC</h3>
+            
+            <div class="file-label">sender.c</div>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;sys/ipc.h&gt;
+#include &lt;sys/msg.h&gt;
+#include &lt;string.h&gt;
+
+struct msg {
+    long type;
+    char text[100];
+};
+
+int main()
+{
+    key_t key = ftok("msgfile", 65);
+    int msgid = msgget(key, 0666 | IPC_CREAT);
+
+    struct msg m;
+    m.type = 1;
+
+    strcpy(m.text, "Hello via Message Queue");
+
+    msgsnd(msgid, &m, sizeof(m.text), 0);
+
+    printf("Message sent\n");
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="file-label">receiver.c</div>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;sys/ipc.h&gt;
+#include &lt;sys/msg.h&gt;
+
+struct msg {
+    long type;
+    char text[100];
+};
+
+int main()
+{
+    key_t key = ftok("msgfile", 65);
+    int msgid = msgget(key, 0666);
+
+    struct msg m;
+
+    msgrcv(msgid, &m, sizeof(m.text), 1, 0);
+
+    printf("Received message: %s\n", m.text);
+
+    msgctl(msgid, IPC_RMID, NULL);
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q5" class="card">
+            <h3>Complex - Q5: Shared Memory IPC</h3>
+            
+            <div class="file-label">Writer.c</div>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;sys/ipc.h&gt;
+#include &lt;sys/shm.h&gt;
+#include &lt;string.h&gt;
+
+int main()
+{
+    key_t key = ftok("shmfile", 65);
+
+    int shmid = shmget(key, 1024, 0666 | IPC_CREAT);
+
+    char *data = (char *) shmat(shmid, NULL, 0);
+
+    strcpy(data, "Hello through Shared Memory");
+
+    printf("Data written to shared memory\n");
+
+    shmdt(data);
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="file-label">Reader.c</div>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;sys/ipc.h&gt;
+#include &lt;sys/shm.h&gt;
+
+int main()
+{
+    key_t key = ftok("shmfile", 65);
+
+    int shmid = shmget(key, 1024, 0666);
+
+    char *data = (char *) shmat(shmid, NULL, 0);
+
+    printf("Data read: %s\n", data);
+
+    shmdt(data);
+
+    shmctl(shmid, IPC_RMID, NULL);
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q6" class="card">
+            <h3>Complex - Q6: LRU Page Replacement</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+int frame[10], pages[50], recent[50];
+int n, f, pagefault = 0, victimindex = -1, count = 0;
+
+int victim();
+
+int main()
+{
+    printf("enter no of frame size");
+    scanf("%d", &f);
+
+    printf("enter no of refderence size");
+    scanf("%d", &n);
+
+    printf("enter reference sting ");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &pages[i]);
+    }
+
+    for (int i = 0; i &lt; f; i++) {
+        frame[i] = -1;
+    }
+
+    printf("pages\t\t\t framearray \t\t\t pagefault\n");
+
+    for (int i = 0; i &lt; n; i++) {
+
+        int found = 0;
+
+        printf("%d\t\t\t", pages[i]);
+
+        for (int j = 0; j &lt; f; j++) {
+            if (pages[i] == frame[j]) {
+                found = 1;
+            }
+        }
+
+        if (found == 0) {
+            count++;
+
+            if (count &lt;= f) {
+                victimindex++;
+            }
+            else {
+                victimindex = victim();
+            }
+
+            frame[victimindex] = pages[i];
+            pagefault++;
+        }
+
+        recent[pages[i]] = i;
+
+        for (int j = 0; j &lt; f; j++) {
+            printf("%d ", frame[j]);
+        }
+
+        if (found == 0)
+            printf("\tYES\n");
+        else
+            printf("\tNO\n");
+    }
+}
+
+int victim()
+{
+    int temp1, temp2;
+
+    temp1 = 0;
+    temp2 = recent[frame[0]];
+
+    for (int i = 0; i &lt; f; i++) {
+        if (recent[frame[i]] &lt; temp2) {
+            temp1 = i;
+            temp2 = recent[frame[i]];
+        }
+    }
+
+    return temp1;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q7" class="card">
+            <h3>Complex - Q7: Optimal Page Replacement</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+int frame[10], pages[50], futureused[50];
+int n, f, pagefault = 0, victimindex = -1, count = 0;
+
+int opvictim(int b);
+
+int main()
+{
+    printf("enter no of frame size");
+    scanf("%d", &f);
+
+    printf("enter no of refderence size");
+    scanf("%d", &n);
+
+    printf("enter reference sting ");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &pages[i]);
+    }
+
+    for (int i = 0; i &lt; f; i++) {
+        frame[i] = -1;
+    }
+
+    printf("pages\t\t\t framearray \t\t\t pagefault\n");
+
+    for (int i = 0; i &lt; n; i++) {
+
+        int found = 0;
+
+        printf("%d\t\t\t", pages[i]);
+
+        for (int j = 0; j &lt; f; j++) {
+            if (pages[i] == frame[j]) {
+                found = 1;
+            }
+        }
+
+        if (found == 0) {
+            count++;
+
+            if (count &lt;= f) {
+                victimindex++;
+            }
+            else {
+                victimindex = opvictim(i);
+            }
+
+            frame[victimindex] = pages[i];
+            pagefault++;
+        }
+
+        for (int j = 0; j &lt; f; j++) {
+            printf("%d ", frame[j]);
+        }
+
+        if (found == 0)
+            printf("\tYES\n");
+        else
+            printf("\tNO\n");
+    }
+}
+
+int opvictim(int b)
+{
+    for (int i = 0; i &lt; f; i++) {
+        futureused[i] = -1;
+    }
+
+    for (int i = 0; i &lt; f; i++) {
+
+        for (int j = b + 1; j &lt; n; j++) {
+            if (frame[i] == pages[j]) {
+                futureused[i] = j;
+                break;
+            }
+        }
+
+        if (futureused[i] == -1) {
+            return i;
+        }
+    }
+
+    int max = -1, ind = 0;
+
+    for (int i = 0; i &lt; f; i++) {
+        if (futureused[i] &gt; max) {
+            max = futureused[i];
+            ind = i;
+        }
+    }
+
+    return ind;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q8" class="card">
+            <h3>Complex - Q8: CSCAN Disk Scheduling</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main()
+{
+    int req[50], ind, headmovement = 0;
+    int head;
+
+    printf("enter head position");
+    scanf("%d", &head);
+
+    int size;
+    printf("enter size of diskl ");
+    scanf("%d", &size);
+
+    int n;
+    printf("enter the size of request ");
+    scanf("%d", &n);
+
+    printf("enter requests");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &req[i]);
+    }
+
+    req[n++] = head;
+    req[n++] = size;
+    req[n++] = 0;
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i + 1; j &lt; n; j++) {
+            if (req[j] &lt; req[i]) {
+                int temp1 = req[i];
+                req[i] = req[j];
+                req[j] = temp1;
+            }
+        }
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        if (req[i] == head) {
+            ind = i;
+            break;
+        }
+    }
+
+    int c = 0;
+    int serve[50];
+
+    for (int i = ind; i &lt; n; i++) {
+        serve[c++] = req[i];
+    }
+
+    for (int i = 0; i &lt; ind; i++) {
+        serve[c++] = req[i];
+    }
+
+    printf("headpos\theadmovement\n");
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d\t", serve[i]);
+
+        headmovement += abs(head - serve[i]);
+        head = serve[i];
+
+        printf("%d\n", headmovement);
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q9" class="card">
+            <h3>Complex - Q9: SSTF Disk Scheduling</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main()
+{
+    int req[50], ind, headmovement = 0;
+
+    int head;
+    printf("enter head position");
+    scanf("%d", &head);
+
+    int realhead = head;
+
+    int size;
+    printf("enter size of diskl ");
+    scanf("%d", &size);
+
+    int n;
+    printf("enter the size of request ");
+    scanf("%d", &n);
+
+    printf("enter requests");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &req[i]);
+    }
+
+    int visited[50];
+
+    for (int i = 0; i &lt; n; i++) {
+        visited[i] = 0;
+    }
+
+    int serve[50];
+    int c = 0;
+
+    serve[0] = head;
+    c++;
+
+    for (int i = 0; i &lt; n; i++) {
+
+        int min = 10000, ind;
+
+        for (int j = 0; j &lt; n; j++) {
+            if (visited[j] == 0 && min &gt; abs(head - req[j])) {
+                min = abs(head - req[j]);
+                ind = j;
+            }
+        }
+
+        serve[c++] = req[ind];
+        visited[ind] = 1;
+        head = req[ind];
+    }
+
+    head = realhead;
+
+    printf("headpos\theadmovement\n");
+
+    for (int i = 0; i &lt;= n; i++) {
+
+        printf("%d\t", serve[i]);
+
+        headmovement += abs(head - serve[i]);
+        head = serve[i];
+
+        printf("%d\n", headmovement);
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="complex-q10" class="card">
+            <h3>Complex - Q10: Best Fit Contiguous Memory Allocation</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+#define N 10
+#define M 10
+
+void bestfit(int processes[], int m, int blocks[], int n)
+{
+    int alloc[N];
+    int used[M];
+
+    for (int i = 0; i &lt; N; i++)
+        alloc[i] = -1;
+
+    for (int j = 0; j &lt; M; j++)
+        used[j] = 0;
+
+    for (int i = 0; i &lt; N; i++) {
+        int bestIndex = -1;
+
+        for (int j = 0; j &lt; M; j++) {
+            if (used[j] == 0 && blocks[j] &gt;= processes[i]) {
+                if (bestIndex == -1 || blocks[j] &lt; blocks[bestIndex]) {
+                    bestIndex = j;
+                }
+            }
+        }
+
+        if (bestIndex != -1) {
+            alloc[i] = bestIndex;
+            used[bestIndex] = 1;
+        }
+    }
+
+    printf("the bestfit allocation is ");
+
+    for (int i = 0; i &lt; N; i++) {
+        if (alloc[i] != -1)
+            printf("p%d -&gt;b%d\n", i + 1, alloc[i] + 1);
+        else
+            printf("p%d is not allocated", i + 1);
+    }
+}
+
+int main()
+{
+    int processes[N], blocks[M];
+    int n, m;
+
+    printf("enter no.of  process");
+    scanf("%d", &n);
+
+    printf("enter no.of blocks");
+    scanf("%d", &m);
+
+    printf("enter the processes\n");
+    for (int i = 0; i &lt; n; i++) {
+        printf("process %d", i);
+        scanf("%d", &processes[i]);
+    }
+
+    for (int i = 0; i &lt; m; i++) {
+        printf("blocks %d", i);
+        scanf("%d", &blocks[i]);
+    }
+
+    bestfit(processes, m, blocks, n);
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+
+        <!-- ================= ADDITIONAL ================= -->
+        <div id="additional-q1" class="card">
+            <h3>Additional - Q1: File Info using stat() system calls</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;sys/stat.h&gt;
+
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        printf("Usage: ./a.out &lt;filename&gt;\n");
+        return 1;
+    }
+
+    struct stat fileStat;
+
+    if (stat(argv[1], &fileStat) &lt; 0) {
+        printf("Error reading file info.\n");
+        return 1;
+    }
+
+    printf("Information for %s\n", argv[1]);
+    printf("---------------------------\n");
+    printf("File Size: \t\t%ld bytes\n", fileStat.st_size);
+    printf("Number of Links: \t%ld\n", fileStat.st_nlink);
+    printf("File inode: \t\t%ld\n", fileStat.st_ino);
+
+    printf("File Permissions: \t");
+    printf((S_ISDIR(fileStat.st_mode)) ? "d" : "-");
+    printf((fileStat.st_mode & S_IRUSR) ? "r" : "-");
+    printf((fileStat.st_mode & S_IWUSR) ? "w" : "-");
+    printf((fileStat.st_mode & S_IXUSR) ? "x" : "-");
+    printf("\n");
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="additional-q2" class="card">
+            <h3>Additional - Q2: Preemptive SJF (SRTF) CPU Scheduling</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int n, time = 0, completed = 0, shortest = 0;
+    int pid[10], at[10], bt[10], rt[10], ct[10], tat[10], wt[10];
+    float ttat = 0, twt = 0;
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("Enter PID, AT, BT for process %d: ", i + 1);
+        scanf("%d %d %d", &pid[i], &at[i], &bt[i]);
+        rt[i] = bt[i];
+    }
+
+    rt[9] = 9999; // Dummy max value for comparison
+
+    while (completed != n) {
+        shortest = 9;
+        
+        for (int i = 0; i &lt; n; i++) {
+            if (at[i] &lt;= time && rt[i] &lt; rt[shortest] && rt[i] &gt; 0) {
+                shortest = i;
+            }
+        }
+
+        if (shortest == 9) {
+            time++;
+            continue;
+        }
+
+        rt[shortest]--;
+        time++;
+
+        if (rt[shortest] == 0) {
+            completed++;
+            ct[shortest] = time;
+            tat[shortest] = ct[shortest] - at[shortest];
+            wt[shortest] = tat[shortest] - bt[shortest];
+
+            ttat += tat[shortest];
+            twt += wt[shortest];
+        }
+    }
+
+    printf("\nPID\tAT\tBT\tCT\tTAT\tWT\n");
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d\t%d\t%d\t%d\t%d\t%d\n", pid[i], at[i], bt[i], ct[i], tat[i], wt[i]);
+    }
+    printf("\nAverage TAT: %f, Average WT: %f\n", ttat / n, twt / n);
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="additional-q3" class="card">
+            <h3>Additional - Q3: Simple Calculator using FIFO</h3>
+            
+            <div class="file-label">server.c</div>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;sys/stat.h&gt;
+#include &lt;unistd.h&gt;
+
+struct data {
+    int num1, num2;
+    char op;
+};
+
+int main() {
+    mkfifo("calc_fifo", 0666);
+    int fd = open("calc_fifo", O_RDWR);
+    struct data d;
+    int result = 0;
+
+    read(fd, &d, sizeof(d));
+
+    switch(d.op) {
+        case '+': result = d.num1 + d.num2; break;
+        case '-': result = d.num1 - d.num2; break;
+        case '*': result = d.num1 * d.num2; break;
+        case '/': result = d.num1 / d.num2; break;
+    }
+
+    write(fd, &result, sizeof(result));
+    close(fd);
+    return 0;
+}</code></pre>
+            </div>
+            
+            <div class="file-label">client.c</div>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;sys/stat.h&gt;
+#include &lt;unistd.h&gt;
+
+struct data {
+    int num1, num2;
+    char op;
+};
+
+int main() {
+    int fd = open("calc_fifo", O_RDWR);
+    struct data d;
+    int result;
+
+    printf("Enter Num1, Operator, Num2 (eg: 5 + 3): ");
+    scanf("%d %c %d", &d.num1, &d.op, &d.num2);
+
+    write(fd, &d, sizeof(d));
+    read(fd, &result, sizeof(result));
+
+    printf("Result from Server: %d\n", result);
+    close(fd);
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="additional-q4" class="card">
+            <h3>Additional - Q4: Readers-Writer Problem (Semaphores)</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+#include &lt;semaphore.h&gt;
+#include &lt;unistd.h&gt;
+
+sem_t mutex, writeblock;
+int data = 0, readcount = 0;
+
+void *reader(void *arg) {
+    int f = ((int)arg);
+    sem_wait(&mutex);
+    readcount++;
+    if (readcount == 1) sem_wait(&writeblock);
+    sem_post(&mutex);
+
+    printf("Reader %d reads data: %d\n", f, data);
+    sleep(1);
+
+    sem_wait(&mutex);
+    readcount--;
+    if (readcount == 0) sem_post(&writeblock);
+    sem_post(&mutex);
+    return NULL;
+}
+
+void *writer(void *arg) {
+    int f = ((int)arg);
+    sem_wait(&writeblock);
+    
+    data++;
+    printf("Writer %d writes data: %d\n", f, data);
+    sleep(1);
+    
+    sem_post(&writeblock);
+    return NULL;
+}
+
+int main() {
+    pthread_t r[5], w[5];
+    sem_init(&mutex, 0, 1);
+    sem_init(&writeblock, 0, 1);
+
+    for (int i = 0; i &lt; 3; i++) {
+        pthread_create(&w[i], NULL, writer, (void *)(long)i);
+        pthread_create(&r[i], NULL, reader, (void *)(long)i);
+    }
+
+    for (int i = 0; i &lt; 3; i++) {
+        pthread_join(w[i], NULL);
+        pthread_join(r[i], NULL);
+    }
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="additional-q5" class="card">
+            <h3>Additional - Q5: LOOK & C-LOOK Disk Scheduling</h3>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int req[50], serve[50], n, head, ind = 0, headmovement = 0;
+    int choice;
+
+    printf("Enter 1 for LOOK, 2 for C-LOOK: ");
+    scanf("%d", &choice);
+
+    printf("Enter head position: ");
+    scanf("%d", &head);
+
+    printf("Enter number of requests: ");
+    scanf("%d", &n);
+
+    printf("Enter requests: ");
+    for (int i = 0; i &lt; n; i++) {
+        scanf("%d", &req[i]);
+    }
+
+    req[n++] = head;
+
+    // Sort requests
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i + 1; j &lt; n; j++) {
+            if (req[j] &lt; req[i]) {
+                int temp = req[i];
+                req[i] = req[j];
+                req[j] = temp;
+            }
+        }
+    }
+
+    // Find head index
+    for (int i = 0; i &lt; n; i++) {
+        if (req[i] == head) { ind = i; break; }
+    }
+
+    int c = 0;
+    
+    // Both algorithms go Right first
+    for (int i = ind; i &lt; n; i++) serve[c++] = req[i];
+
+    if (choice == 1) { 
+        // LOOK: Move Left sequentially from head
+        for (int i = ind - 1; i &gt;= 0; i--) serve[c++] = req[i];
+    } else {
+        // C-LOOK: Jump to extreme Left, then move Right
+        for (int i = 0; i &lt; ind; i++) serve[c++] = req[i];
+    }
+
+    printf("Sequence & Head Movement:\n");
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d\t", serve[i]);
+        headmovement += abs(head - serve[i]);
+        head = serve[i];
+        printf("%d\n", headmovement);
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Sidebar Navigation -->
+    <div class="sidebar">
+        <h2>Simple (Mandatory)</h2>
+        <a href="#simple-q1">Q1: File Copy (System Calls)</a>
+        <a href="#simple-q2">Q2: FCFS CPU Scheduling</a>
+        <a href="#simple-q3">Q3: Producer-Consumer (Semaphores)</a>
+        <a href="#simple-q4">Q4: Pipes Communication</a>
+        <a href="#simple-q5">Q5: Paging & Segmentation</a>
+        <a href="#simple-q6">Q6: First Fit Memory Allocation</a>
+        <a href="#simple-q7">Q7: FCFS Page Replacement</a>
+        <a href="#simple-q8">Q8: Shell Script (File & Line count)</a>
+        <a href="#simple-q9">Q9: File Allocation (Seq, Index, Link)</a>
+        <a href="#simple-q10">Q10: SCAN Disk Scheduling</a>
+
+        <h2>Complex (Mandatory)</h2>
+        <a href="#complex-q1">Q1: Round Robin CPU Scheduling</a>
+        <a href="#complex-q2">Q2: Banker's Deadlock Avoidance</a>
+        <a href="#complex-q3">Q3: Banker's with Resource Request</a>
+        <a href="#complex-q4">Q4: Message Queue IPC</a>
+        <a href="#complex-q5">Q5: Shared Memory IPC</a>
+        <a href="#complex-q6">Q6: LRU Page Replacement</a>
+        <a href="#complex-q7">Q7: Optimal Page Replacement</a>
+        <a href="#complex-q8">Q8: CSCAN Disk Scheduling</a>
+        <a href="#complex-q9">Q9: SSTF Disk Scheduling</a>
+        <a href="#complex-q10">Q10: Best Fit Memory Allocation</a>
+
+        <h2>Additional (Optional)</h2>
+        <a href="#additional-q1">Q1: File Info using stat()</a>
+        <a href="#additional-q2">Q2: Preemptive SJF (SRTF) Scheduling</a>
+        <a href="#additional-q3">Q3: Calculator using FIFO</a>
+        <a href="#additional-q4">Q4: Readers-Writer Problem</a>
+        <a href="#additional-q5">Q5: LOOK & C-LOOK Disk Scheduling</a>
+    </div>
+
+    <script>
+        function copyCode(btn) {
+            // Find the <pre><code> next to this button
+            const codeBlock = btn.nextElementSibling.innerText;
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(codeBlock).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = 'Copied!';
+                btn.style.backgroundColor = '#22c55e'; // Green feedback
+                btn.style.color = 'white';
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.backgroundColor = '#38bdf8';
+                    btn.style.color = '#0f172a';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
